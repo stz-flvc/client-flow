@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none !important; width: 0 !important; }
+  * { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+  #replit-badge, [data-replit-badge], .replit-badge, iframe[src*="replit"] { display: none !important; visibility: hidden !important; }
+  body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f4f6fa; display: flex; height: 720px; font-size: 13px; color: #1a1f2e; transform-origin: top left; }
+
+  /* SIDEBAR */
+  .sidebar { width: 190px; background: #14192b; flex-shrink: 0; display: flex; flex-direction: column; padding: 20px 0; }
+  .sidebar-logo { display: flex; align-items: center; gap: 8px; padding: 0 18px 24px; color: #fff; font-weight: 700; font-size: 15px; }
+  .sidebar-logo .icon { width: 28px; height: 28px; background: #F97316; border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+  .sidebar-logo .icon svg { width: 16px; height: 16px; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 18px; color: #8a93b0; font-size: 12.5px; cursor: pointer; border-left: 3px solid transparent; }
+  .nav-item.active { color: #fff; background: rgba(249,115,22,0.12); border-left-color: #F97316; }
+  .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+  /* MAIN */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { background: #fff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e8ecf3; }
+  .topbar-left h2 { font-size: 18px; font-weight: 700; color: #1a1f2e; }
+  .topbar-left p { font-size: 11.5px; color: #8a93b0; margin-top: 1px; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .search { background: #f4f6fa; border: 1px solid #e8ecf3; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #8a93b0; width: 180px; display: flex; align-items: center; gap: 6px; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#F97316,#fb923c); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 12px; }
+  .user-name { font-size: 12.5px; font-weight: 600; color: #1a1f2e; }
+
+  /* CONTENT */
+  .content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+  /* METRIC CARDS */
+  .metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 18px; }
+  .metric-card { background: #fff; border-radius: 10px; padding: 14px 16px; border: 1px solid #e8ecf3; }
+  .metric-label { font-size: 11px; color: #8a93b0; font-weight: 500; margin-bottom: 6px; }
+  .metric-value { font-size: 22px; font-weight: 700; color: #1a1f2e; line-height: 1; }
+  .metric-sub { font-size: 10.5px; margin-top: 4px; }
+  .metric-up { color: #22c55e; }
+  .metric-neutral { color: #8a93b0; }
+
+  /* BOTTOM SECTION */
+  .bottom { display: grid; grid-template-columns: 1fr 220px; gap: 14px; margin-bottom: 18px; }
+  .chart-card { background: #fff; border-radius: 10px; padding: 16px; border: 1px solid #e8ecf3; }
+  .card-title { font-size: 12.5px; font-weight: 600; color: #1a1f2e; margin-bottom: 14px; }
+
+  /* MINI CHART */
+  .chart-area { height: 100px; position: relative; }
+
+  /* ACTIVITIES */
+  .activity-card { background: #fff; border-radius: 10px; padding: 16px; border: 1px solid #e8ecf3; }
+  .activity-item { display: flex; align-items: flex-start; gap: 9px; padding: 7px 0; border-bottom: 1px solid #f0f2f7; }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .dot-green { background: rgba(34,197,94,0.12); }
+  .dot-orange { background: rgba(249,115,22,0.12); }
+  .dot-blue { background: rgba(59,130,246,0.12); }
+  .dot-purple { background: rgba(139,92,246,0.12); }
+  .activity-text { font-size: 11.5px; color: #1a1f2e; font-weight: 500; line-height: 1.3; }
+  .activity-time { font-size: 10.5px; color: #8a93b0; margin-top: 2px; }
+
+  /* TABLE */
+  .table-card { background: #fff; border-radius: 10px; padding: 16px; border: 1px solid #e8ecf3; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 11px; color: #8a93b0; font-weight: 600; text-align: left; padding: 0 10px 10px 0; text-transform: uppercase; letter-spacing: 0.03em; }
+  tbody td { font-size: 12px; color: #1a1f2e; padding: 9px 10px 9px 0; border-top: 1px solid #f0f2f7; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .badge-green { background: rgba(34,197,94,0.1); color: #16a34a; }
+  .badge-orange { background: rgba(249,115,22,0.1); color: #ea580c; }
+  .badge-blue { background: rgba(59,130,246,0.1); color: #2563eb; }
+  .btn-detail { background: #F97316; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="icon">
+      <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="7" fill="#F97316"/><path d="M8 9h5v10H8V9zm7 0h5v6h-5V9z" fill="#fff"/></svg>
+    </div>
+    REMDash
+  </div>
+
+  <div class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Properties
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    Tenants
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    Lease Agreements
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+    Maintenance
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    Finance
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Reports
+  </div>
+  <div class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+    Settings
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2>Welcome back, Sarah Jones!</h2>
+      <p>Dashboard &nbsp;·&nbsp; April 1, 2026</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8a93b0" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search…
+      </div>
+      <div class="avatar">SJ</div>
+      <span class="user-name">S. Jones ∨</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Total Properties</div>
+        <div class="metric-value">247</div>
+        <div class="metric-sub metric-up">↑ +3.1%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active Tenants</div>
+        <div class="metric-value">1,024</div>
+        <div class="metric-sub metric-up">↑ +1.8%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Revenue (MTD)</div>
+        <div class="metric-value">$2.4M</div>
+        <div class="metric-sub metric-up">↑ +12.5%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Occupancy Rate</div>
+        <div class="metric-value">94.2%</div>
+        <div class="metric-sub metric-up">↑ +0.6%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Portfolio Overview</div>
+        <div class="metric-value" style="font-size:16px;margin-top:3px;">78 Units</div>
+        <div class="metric-sub metric-neutral">12 Regions</div>
+      </div>
+    </div>
+
+    <!-- CHART + ACTIVITIES -->
+    <div class="bottom">
+      <div class="chart-card">
+        <div class="card-title">Revenue Trends (Last 6 Months)</div>
+        <div class="chart-area">
+          <svg width="100%" height="100" viewBox="0 0 560 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F97316" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="20" x2="560" y2="20" stroke="#f0f2f7" stroke-width="1"/>
+            <line x1="0" y1="45" x2="560" y2="45" stroke="#f0f2f7" stroke-width="1"/>
+            <line x1="0" y1="70" x2="560" y2="70" stroke="#f0f2f7" stroke-width="1"/>
+            <!-- Area fill -->
+            <path d="M0,80 C50,75 100,65 160,55 C220,45 270,50 330,38 C390,26 440,20 560,10 L560,100 L0,100 Z" fill="url(#grad)"/>
+            <!-- Line -->
+            <path d="M0,80 C50,75 100,65 160,55 C220,45 270,50 330,38 C390,26 440,20 560,10" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Dots -->
+            <circle cx="0" cy="80" r="4" fill="#F97316"/>
+            <circle cx="112" cy="65" r="4" fill="#F97316"/>
+            <circle cx="224" cy="52" r="4" fill="#F97316"/>
+            <circle cx="336" cy="38" r="4" fill="#F97316"/>
+            <circle cx="448" cy="22" r="4" fill="#F97316"/>
+            <circle cx="560" cy="10" r="4" fill="#F97316"/>
+            <!-- Labels -->
+            <text x="0" y="100" font-size="10" fill="#8a93b0">Jan</text>
+            <text x="100" y="100" font-size="10" fill="#8a93b0">Feb</text>
+            <text x="208" y="100" font-size="10" fill="#8a93b0">Mar</text>
+            <text x="316" y="100" font-size="10" fill="#8a93b0">Apr</text>
+            <text x="424" y="100" font-size="10" fill="#8a93b0">May</text>
+            <text x="530" y="100" font-size="10" fill="#8a93b0">Jun</text>
+          </svg>
+        </div>
+      </div>
+      <div class="activity-card">
+        <div class="card-title">Recent Activities</div>
+        <div class="activity-item">
+          <div class="activity-dot dot-green">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="activity-text">New Lease Signed<br/><span style="font-weight:400;color:#8a93b0">Apartment 312</span></div>
+            <div class="activity-time">1 hr ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot dot-orange">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+          </div>
+          <div>
+            <div class="activity-text">Maintenance Request<br/><span style="font-weight:400;color:#8a93b0">Unit 104</span></div>
+            <div class="activity-time">2 hrs ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot dot-blue">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div>
+            <div class="activity-text">Payment Received<br/><span style="font-weight:400;color:#8a93b0">$1,850</span></div>
+            <div class="activity-time">3 hrs ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot dot-purple">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          </div>
+          <div>
+            <div class="activity-text">Property Updated<br/><span style="font-weight:400;color:#8a93b0">Downtown Loft</span></div>
+            <div class="activity-time">4 hrs ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+      <div class="card-title">Properties Overview</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Property Name</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Units</th>
+            <th>Occupancy</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>The Heights Apartments</strong></td>
+            <td>Austin, TX</td>
+            <td>Multifamily</td>
+            <td>120</td>
+            <td>98%</td>
+            <td><span class="badge badge-green">● Fully Leased</span></td>
+            <td><button class="btn-detail">View Details</button></td>
+          </tr>
+          <tr>
+            <td><strong>Oakwood Residences</strong></td>
+            <td>Denver, CO</td>
+            <td>Residential</td>
+            <td>85</td>
+            <td>91%</td>
+            <td><span class="badge badge-blue">● Active</span></td>
+            <td><button class="btn-detail">View Details</button></td>
+          </tr>
+          <tr>
+            <td><strong>City Center Lofts</strong></td>
+            <td>Seattle, WA</td>
+            <td>Commercial</td>
+            <td>42</td>
+            <td>95%</td>
+            <td><span class="badge badge-orange">● Maintenance</span></td>
+            <td><button class="btn-detail">View Details</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Remove Replit badge
+  const remove = () => {
+    document.querySelectorAll('[id*="replit"], [class*="replit"], [data-replit-badge]').forEach(el => el.remove());
+  };
+  remove();
+  new MutationObserver(remove).observe(document.body, { childList: true, subtree: true });
+
+  // Counter animation
+  function animateCount(el, target, suffix, duration) {
+    const start = performance.now();
+    const isDecimal = target % 1 !== 0;
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const v = ease(p) * target;
+      el.textContent = isDecimal ? v.toFixed(1) + suffix : Math.round(v) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Hardcoded final values — no dependency on current DOM text
+  const METRIC_DATA = [
+    { final: '247',   value: 247,  fmt: v => String(Math.round(v)) },
+    { final: '1,024', value: 1024, fmt: v => Math.round(v).toLocaleString() },
+    { final: '$2.4M', value: 2.4,  fmt: v => '$' + v.toFixed(1) + 'M' },
+    { final: '94.2%', value: 94.2, fmt: v => v.toFixed(1) + '%' },
+    { final: '78',    value: 78,   fmt: v => String(Math.round(v)) },
+  ];
+
+  let countersStarted = false;
+  function startDashCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+
+    const metricEls = document.querySelectorAll('.metric-value');
+    metricEls.forEach((el, i) => {
+      const d = METRIC_DATA[i];
+      if (!d) return;
+      const duration = 1600;
+      const startTime = performance.now() + i * 120;
+
+      function ease(t) { return 1 - Math.pow(1 - t, 3); }
+      function tick(now) {
+        if (now < startTime) { requestAnimationFrame(tick); return; }
+        const p = Math.min((now - startTime) / duration, 1);
+        el.textContent = d.fmt(ease(p) * d.value);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = d.final;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // Start on load; also listen for parent page trigger
+  window.addEventListener('load', () => setTimeout(startDashCounters, 400));
+  window.addEventListener('message', e => {
+    if (e.data === 'startCounters') startDashCounters();
+  });
+</script>
+</body>
+</html>

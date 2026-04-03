@@ -1,0 +1,183 @@
+/* ================================================
+   PARALLAX 3D ENVIRONMENT
+   ================================================ */
+
+/* ---------- SCENE CONTAINER ---------- */
+
+.parallax-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+/* Hero must be the containing block */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hero content and visual sit above the scene */
+.hero-bg-gradient,
+.hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- BASE SHAPE ---------- */
+
+.pshape {
+  position: absolute;
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+
+/* ---------- INDIVIDUAL SHAPES ---------- */
+
+/* Large soft orange blob — far left, behind everything */
+.pshape--circle-lg {
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.13) 0%, transparent 70%);
+  top: -60px;
+  left: -80px;
+}
+
+/* Medium solid circle — top right */
+.pshape--circle-sm {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(249,115,22,0.10);
+  top: 12%;
+  right: 22%;
+}
+
+/* Ring (outline circle) — middle area */
+.pshape--ring {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px solid rgba(249,115,22,0.18);
+  background: transparent;
+  top: 55%;
+  left: 8%;
+}
+
+/* Rotated square — far right */
+.pshape--square {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  background: rgba(249,115,22,0.09);
+  border: 1.5px solid rgba(249,115,22,0.2);
+  transform: rotate(24deg);
+  top: 30%;
+  right: 6%;
+}
+
+/* Small dots */
+.pshape--dot-a {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(249,115,22,0.35);
+  top: 22%;
+  left: 35%;
+}
+
+.pshape--dot-b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(249,115,22,0.25);
+  top: 70%;
+  right: 30%;
+}
+
+.pshape--dot-c {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(249,115,22,0.15);
+  top: 80%;
+  left: 20%;
+}
+
+/* Thin horizontal bar — lower left */
+.pshape--bar {
+  width: 80px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(249,115,22,0.22);
+  top: 60%;
+  right: 15%;
+  transform: rotate(-12deg);
+}
+
+/* ---------- DASHBOARD 3D TILT ---------- */
+
+.hero-mockup-wrapper {
+  will-change: transform;
+}
+
+/* ---------- SECTION DEPTH BACKGROUNDS ---------- */
+
+.section[data-parallax-bg] {
+  position: relative;
+  overflow: hidden;
+}
+
+.section[data-parallax-bg]::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: inherit;
+  will-change: transform;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section[data-parallax-bg] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- SECTION PARALLAX ORBS ---------- */
+
+.parallax-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pshape,
+  .hero-mockup-wrapper,
+  .parallax-orb {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Disable on small screens for performance */
+@media (max-width: 768px) {
+  .parallax-scene {
+    display: none;
+  }
+  .hero-mockup-wrapper {
+    transform: none !important;
+    transform-style: flat !important;
+    will-change: auto !important;
+    perspective: none !important;
+  }
+}

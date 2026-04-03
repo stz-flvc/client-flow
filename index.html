@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClientFlow Agency — Custom Real Estate Management Systems</title>
+  <meta name="description" content="ClientFlow builds custom real estate management systems for agencies, property managers, and investors. Manage clients, payments, and operations — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="animations.css" />
+  <link rel="stylesheet" href="parallax.css" />
+  <link rel="stylesheet" href="effects.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="7" fill="#F97316"/>
+            <path d="M8 9h5v10H8V9zm7 0h5v6h-5V9z" fill="#fff"/>
+          </svg>
+        </span>
+        ClientFlow
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#preview">Platform</a></li>
+        <li><a href="#contact" class="nav-cta">Book a Demo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="hero">
+    <div class="hero-bg-gradient"></div>
+
+    <!-- 3D Parallax floating shapes -->
+    <div class="parallax-scene" aria-hidden="true">
+      <div class="pshape pshape--circle-lg"  data-depth="0.12"></div>
+      <div class="pshape pshape--circle-sm"  data-depth="0.28"></div>
+      <div class="pshape pshape--ring"        data-depth="0.18"></div>
+      <div class="pshape pshape--square"      data-depth="0.35"></div>
+      <div class="pshape pshape--dot-a"       data-depth="0.5"></div>
+      <div class="pshape pshape--dot-b"       data-depth="0.42"></div>
+      <div class="pshape pshape--dot-c"       data-depth="0.22"></div>
+      <div class="pshape pshape--bar"         data-depth="0.3"></div>
+    </div>
+
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge">🚀 Custom-Built for Real Estate</span>
+        <h1>Run Your Real Estate Business With <span class="text-gradient">Clarity and Control</span></h1>
+        <p class="hero-sub">We build custom systems that manage your clients, payments, and operations — all in one place.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a Demo</a>
+          <a href="#contact" class="btn btn-outline">Get Your Custom System</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-mockup-wrapper">
+          <iframe src="assets/dashboard.html" class="hero-mockup" scrolling="no" frameborder="0" title="ClientFlow Dashboard Preview"></iframe>
+          <div class="hero-mockup-glow"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== PROBLEM ========== -->
+  <section class="section problem" id="problem">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">The Problem</span>
+        <h2>Still managing your business like&nbsp;this?</h2>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card reveal">
+          <div class="problem-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="9" y2="10"/><line x1="15" y1="10" x2="15" y2="10"/></svg>
+          </div>
+          <h3>Scattered conversations</h3>
+          <p>Critical info buried across WhatsApp, email, spreadsheets, and sticky notes.</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="problem-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <h3>Manual tracking</h3>
+          <p>Hours wasted tracking clients, rent payments, and maintenance requests by hand.</p>
+        </div>
+        <div class="problem-card reveal">
+          <div class="problem-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>No clear overview</h3>
+          <p>You can't see the full picture of your operations at&nbsp;a&nbsp;glance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOLUTION ========== -->
+  <section class="section solution" id="solution">
+    <div class="container">
+      <div class="solution-content reveal">
+        <span class="section-label">The Solution</span>
+        <h2>Meet <span class="text-gradient">ClientFlow</span></h2>
+        <p class="solution-text">ClientFlow replaces outdated processes with a single, powerful system built specifically for your business.</p>
+        <p class="solution-highlight"><strong>No templates. No one-size-fits-all tools.</strong> Every system is tailored to your workflow.</p>
+        <a href="#features" class="btn btn-primary">See What's Included</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Features</span>
+        <h2>Everything you need in one&nbsp;place</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-card--large reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Real-Time Tracking</h3>
+          <p>Monitor every property, tenant interaction, and financial metric as it happens — no refresh needed.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3>Automated Payments</h3>
+          <p>Rent collection, invoicing, and payment reminders — fully automated.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Maintenance Management</h3>
+          <p>Track, assign, and resolve maintenance requests with clear status updates.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Investor &amp; Tenant Hub</h3>
+          <p>A dedicated portal for tenants and investors to view reports, statements, and updates.</p>
+        </div>
+        <div class="feature-card feature-card--large reveal">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3>Centralized Dashboard</h3>
+          <p>One powerful overview of your entire portfolio — properties, finances, clients, and tasks all in one screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRANSFORMATION ========== -->
+  <section class="section transformation" id="transformation">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Transformation</span>
+        <h2>See the difference</h2>
+      </div>
+      <div class="transform-grid">
+        <div class="transform-col transform-before reveal">
+          <h3>Before ClientFlow</h3>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Scattered systems
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Manual work
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              Constant confusion
+            </li>
+          </ul>
+        </div>
+        <div class="transform-arrow reveal">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="transform-col transform-after reveal">
+          <h3>After ClientFlow</h3>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              One centralized platform
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Automated workflows
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Full visibility &amp; control
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHO IT'S FOR ========== -->
+  <section class="section audience" id="audience">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Who It's For</span>
+        <h2>Built for real estate professionals</h2>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card reveal">
+          <div class="audience-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Real Estate Agencies</h3>
+          <p>Streamline listings, client management, and deal tracking.</p>
+        </div>
+        <div class="audience-card reveal">
+          <div class="audience-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3>Property Managers</h3>
+          <p>Handle tenants, maintenance, and rent collection effortlessly.</p>
+        </div>
+        <div class="audience-card reveal">
+          <div class="audience-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Developers</h3>
+          <p>Track projects, budgets, and timelines from one dashboard.</p>
+        </div>
+        <div class="audience-card reveal">
+          <div class="audience-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Investor Groups</h3>
+          <p>Real-time portfolio analytics and transparent reporting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PLATFORM PREVIEW ========== -->
+  <section class="section preview" id="preview">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Platform Preview</span>
+        <h2>A powerful system designed around <span class="text-gradient">your workflow</span></h2>
+      </div>
+      <div class="preview-visual reveal">
+        <div class="preview-mockup-wrapper">
+          <iframe src="assets/dashboard.html" class="preview-mockup" scrolling="no" frameborder="0" title="ClientFlow Platform Preview"></iframe>
+          <div class="preview-mockup-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-wrapper reveal">
+        <div class="contact-info">
+          <span class="section-label">Get Started</span>
+          <h2>Let's build your <span class="text-gradient">custom system</span></h2>
+          <p>To get started, send a DM on any of our socials, or send us a mail</p>
+          <div class="contact-socials-cta">
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://www.instagram.com/client_flow8" target="_blank" rel="noopener" class="social-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              Instagram
+            </a>
+            <a href="mailto:clientflowagency8@gmail.com" class="social-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Mail Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="7" fill="#F97316"/>
+              <path d="M8 9h5v10H8V9zm7 0h5v6h-5V9z" fill="#fff"/>
+            </svg>
+          </span>
+          ClientFlow
+        </a>
+        <p class="footer-tagline">Built for growth. Designed for clarity.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#preview">Platform</a>
+          <a href="#contact">Book a Demo</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#audience">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/client_flow8" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:clientflowagency8@gmail.com">Send a Mail</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ClientFlow Agency. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="parallax.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>

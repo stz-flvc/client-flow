@@ -1,0 +1,317 @@
+/* ===================================
+   CLIENTFLOW — ANIMATIONS
+   =================================== */
+
+/* ---------- KEYFRAMES ---------- */
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes heroBgPulse {
+  0%, 100% { opacity: 1; transform: scale(1) translate(0, 0); }
+  33%       { opacity: 0.85; transform: scale(1.08) translate(2%, -3%); }
+  66%       { opacity: 0.9; transform: scale(0.96) translate(-2%, 2%); }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes rippleOut {
+  to { transform: scale(4); opacity: 0; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeSlideLeft {
+  from { opacity: 0; transform: translateX(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes numberRoll {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmerSweep {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(6px); }
+}
+
+/* ---------- HERO ENTRANCE ---------- */
+/* Use animation-fill-mode: both so elements start hidden only when animation runs */
+
+.hero-badge {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+}
+.hero h1 {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.28s both;
+}
+.hero-sub {
+  animation: fadeSlideUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.46s both;
+}
+.hero-actions {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.6s both;
+}
+.hero-visual {
+  animation: fadeSlideLeft 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s both;
+}
+
+/* ---------- TYPEWRITER CURSOR ---------- */
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  background: #F97316;
+  margin-left: 3px;
+  vertical-align: middle;
+  border-radius: 2px;
+  animation: cursorBlink 0.75s step-end infinite;
+}
+
+/* ---------- FLOATING DASHBOARD ---------- */
+
+.hero-mockup-wrapper {
+  animation: floatY 5s ease-in-out 1.4s infinite;
+}
+
+/* ---------- ANIMATED HERO BACKGROUND ---------- */
+
+.hero-bg-gradient {
+  background: linear-gradient(
+    160deg,
+    #FFF7ED 0%, #FFECD8 20%,
+    #FAFAF9 50%, #FFF0E4 75%,
+    #FAFAF9 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 10s ease infinite;
+}
+
+.hero-bg-gradient::after {
+  animation: heroBgPulse 12s ease-in-out infinite;
+}
+
+/* ---------- ENHANCED SCROLL REVEALS ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+              transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for sibling reveals */
+.reveal:nth-child(1) { transition-delay: 0s; }
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+.reveal:nth-child(5) { transition-delay: 0.4s; }
+.reveal:nth-child(6) { transition-delay: 0.5s; }
+
+/* ---------- FEATURE CARD 3D TILT ---------- */
+
+.feature-card {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  will-change: transform;
+}
+
+.feature-card:hover .feature-icon svg {
+  transform: scale(1.18) rotate(-4deg);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.feature-icon svg {
+  transition: transform 0.3s ease;
+}
+
+/* ---------- BUTTON RIPPLE ---------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  margin-top: -40px;
+  margin-left: -40px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  animation: rippleOut 0.55s linear forwards;
+}
+
+
+/* ---------- NAVBAR ENHANCED GLASS ---------- */
+
+.navbar {
+  transition: background 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              backdrop-filter 0.35s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+}
+
+/* ---------- AUDIENCE / PROBLEM CARDS HOVER ---------- */
+
+.audience-card,
+.problem-card {
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+              box-shadow 0.3s ease;
+}
+
+.audience-card:hover,
+.problem-card:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ---------- TRANSFORM ARROW BOUNCE ---------- */
+
+.transform-arrow svg {
+  animation: arrowBounce 1.4s ease-in-out infinite;
+}
+
+/* ---------- SECTION LABEL SHIMMER ---------- */
+
+.section-label {
+  background: linear-gradient(
+    90deg,
+    rgba(249,115,22,0.12) 0%,
+    rgba(249,115,22,0.28) 40%,
+    rgba(249,115,22,0.12) 100%
+  );
+  background-size: 200% auto;
+  animation: shimmerSweep 3s linear infinite;
+}
+
+/* ---------- CTA BUTTON PULSE ---------- */
+
+.btn-primary {
+  animation: none;
+}
+
+.nav-cta {
+  position: relative;
+}
+
+.nav-cta::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: var(--gradient-primary);
+  opacity: 0;
+  z-index: -1;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+}
+
+.nav-cta:hover::after {
+  opacity: 0.5;
+}
+
+/* ---------- FOOTER LINK UNDERLINE SLIDE ---------- */
+
+.footer-col a {
+  position: relative;
+  display: block;
+}
+
+.footer-col a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--color-primary);
+  transition: width 0.28s ease;
+}
+
+.footer-col a:hover::after {
+  width: 2.5em;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+/* ---------- REDUCED MOTION / FALLBACK ---------- */
+/* Ensure content is always visible for accessibility & slow JS */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero h1,
+  .hero-sub,
+  .hero-actions,
+  .hero-visual {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-mockup-wrapper {
+    animation: none !important;
+  }
+
+  .hero-bg-gradient,
+  .hero-bg-gradient::after,
+  .section-label,
+  .transform-arrow svg {
+    animation: none !important;
+  }
+}

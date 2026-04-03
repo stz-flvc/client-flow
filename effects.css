@@ -1,0 +1,227 @@
+/* ================================================
+   EFFECTS.CSS — Over-the-top 3D animation layer
+   ================================================ */
+
+/* ---- FLOATING ORBS ---- */
+.orb-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  animation: orbDrift var(--orb-dur, 18s) ease-in-out infinite;
+  animation-delay: var(--orb-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes orbDrift {
+  0%   { transform: translate(0px, 0px) scale(1);   opacity: 0; }
+  10%  { opacity: var(--orb-opacity, 0.18); }
+  50%  { transform: translate(var(--orb-dx, 60px), var(--orb-dy, -40px)) scale(1.15); opacity: var(--orb-opacity, 0.18); }
+  90%  { opacity: var(--orb-opacity, 0.18); }
+  100% { transform: translate(0px, 0px) scale(1);   opacity: 0; }
+}
+
+/* ---- 3D SECTION TRANSITIONS ---- */
+.section-3d {
+  perspective: 1200px;
+  perspective-origin: 50% 30%;
+}
+
+.section-3d-inner {
+  transform: rotateX(18deg) translateY(60px) scale(0.97);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity   0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+}
+
+.section-3d-inner.in-view {
+  transform: rotateX(0deg) translateY(0px) scale(1);
+  opacity: 1;
+}
+
+/* ---- MAGNETIC BUTTONS ---- */
+.btn {
+  will-change: transform;
+}
+
+/* ---- 3D TEXT DEPTH — hero headline ---- */
+.hero h1 {
+  will-change: text-shadow;
+  transition: text-shadow 0.08s linear;
+}
+
+/* ---- CARD STACK — features fly-in from Z ---- */
+.card-stack-item {
+  opacity: 0;
+  transform: perspective(800px) translateZ(-180px) scale(0.8);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.card-stack-item.stack-visible {
+  opacity: 1;
+  transform: perspective(800px) translateZ(0px) scale(1);
+}
+
+/* ---- ENTRY EXPLOSIONS — Z-axis slam-in ---- */
+.explode-in {
+  opacity: 0;
+  transform: perspective(900px) translateZ(220px) scale(1.08);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.explode-in.exploded {
+  opacity: 1;
+  transform: perspective(900px) translateZ(0px) scale(1);
+}
+
+/* ---- CUSTOM SCROLLBAR ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F97316 0%, #fb923c 50%, #fdba74 100%);
+  border-radius: 100px;
+  box-shadow: 0 0 8px rgba(249,115,22,0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ea6b0e 0%, #F97316 100%);
+  box-shadow: 0 0 14px rgba(249,115,22,0.8);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #F97316 #0f0f0f;
+}
+
+/* ---- SCROLL PROGRESS BAR ---- */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #F97316, #fb923c, #fdba74);
+  z-index: 10000;
+  pointer-events: none;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 8px rgba(249,115,22,0.7);
+}
+
+/* ---- FILM GRAIN ---- */
+#grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.032;
+  will-change: transform;
+}
+
+/* ---- ACTIVE NAV GLOW ---- */
+.nav-links a.nav-active {
+  color: #F97316 !important;
+  text-shadow: 0 0 12px rgba(249,115,22,0.6), 0 0 24px rgba(249,115,22,0.3);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* ---- SPOTLIGHT ---- */
+.spotlight-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-cone {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 65%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left 0.12s ease, top 0.12s ease;
+  will-change: left, top;
+}
+
+/* ---- STAGGERED LISTS ---- */
+.stagger-item {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stagger-item.stagger-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ---- SECTION PARALLAX BACKGROUNDS ---- */
+.section {
+  background-attachment: scroll;
+}
+
+/* ---- DISABLE 3D TRANSFORMS ON MOBILE (prevent layout overflow) ---- */
+@media (max-width: 768px) {
+  .section-3d {
+    perspective: none !important;
+  }
+
+  .section-3d-inner,
+  .section-3d-inner.in-view {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .explode-in,
+  .explode-in.exploded {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .card-stack-item {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .spotlight-cone {
+    display: none;
+  }
+}
+
+/* ---- REDUCE MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .section-3d-inner,
+  .card-stack-item,
+  .explode-in,
+  .stagger-item {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  #grain-overlay { display: none; }
+  .spotlight-cone { display: none; }
+}
